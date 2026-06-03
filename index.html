@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор Рецептов | Лучшие блюда с пошаговыми фото</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader__spinner"></div>
+        <p>Загрузка рецептов...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#home" class="logo" onclick="navigate('home')">
+                <span class="logo__icon">🍳</span>
+                <span class="logo__text">Выбор<span class="text-gradient">Рецептов</span></span>
+            </a>
+            
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active" data-page="home"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#catalog" class="nav__link" data-page="catalog"><i class="fas fa-book-open"></i> Каталог</a></li>
+                    <li><a href="#search" class="nav__link" data-page="search"><i class="fas fa-search"></i> Поиск</a></li>
+                    <li><a href="#favorites" class="nav__link" data-page="favorites"><i class="fas fa-heart"></i> Избранное <span id="header-badge" class="badge">0</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Сменить тему" id="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn desktop-only" onclick="openShoppingModal()" title="Список покупок">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+                <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app" class="main-content"></main>
+
+    <!-- Shopping Modal -->
+    <div id="shopping-modal" class="modal">
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h3><i class="fas fa-shopping-cart"></i> Список покупок</h3>
+                <button class="icon-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal__body">
+                <ul id="shopping-list-items" class="shopping-list"></ul>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn-outline" onclick="clearShoppingList()"><i class="fas fa-trash"></i> Очистить</button>
+                <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Распечатать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <span class="logo__text" style="color: white; font-weight: 700; font-size: 1.8rem;">
+                        <i class="fas fa-utensils"></i> Выбор Рецептов
+                    </span>
+                    <p>40+ профессиональных, детально проверенных рецептов с пошаговыми фото и точными пропорциями</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Разделы</h4>
+                    <a href="#home" onclick="navigate('home')">Главная</a>
+                    <a href="#catalog" onclick="navigate('catalog')">Каталог рецептов</a>
+                    <a href="#search" onclick="navigate('search')">Поиск по продуктам</a>
+                    <a href="#favorites" onclick="navigate('favorites')">Избранное</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Категории</h4>
+                    <a href="#" onclick="filterByCategory('Завтрак')">Завтраки</a>
+                    <a href="#" onclick="filterByCategory('Обед')">Обеды</a>
+                    <a href="#" onclick="filterByCategory('Ужин')">Ужины</a>
+                    <a href="#" onclick="filterByCategory('Десерт')">Десерты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Инструменты</h4>
+                    <button class="btn-link" onclick="openShoppingModal()"><i class="fas fa-shopping-cart"></i> Список покупок</button>
+                    <button class="btn-link" onclick="openRandomRecipe()"><i class="fas fa-dice"></i> Случайный рецепт</button>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Выбор Рецептов. Все права защищены. Сделано с <i class="fas fa-heart" style="color: var(--primary);"></i> для гурманов</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
